@@ -28,14 +28,14 @@ class JadwalExport implements FromCollection, ShouldAutoSize, WithHeadings, With
     {
         return [
             $jadwal->hari,
-            substr($jadwal->jam_mulai, 0, 5),
-            substr($jadwal->jam_selesai, 0, 5),
-            $jadwal->mataKuliah->nama_mk,
-            $jadwal->mataKuliah->sks,
-            $jadwal->kelas->nama_kelas,
-            $jadwal->dosen->nama,
-            $jadwal->ruangPraktikum->nama_ruang,
-            $jadwal->ruangPraktikum->lokasi,
+            substr((string) $jadwal->jam_mulai, 0, 5),
+            substr((string) $jadwal->jam_selesai, 0, 5),
+            $jadwal->mataKuliah?->nama_mk ?? '-',
+            $jadwal->mataKuliah?->sks ?? '-',
+            $jadwal->kelas?->nama_kelas ?? 'Semua Kelas',
+            $jadwal->dosen?->nama ?? '-',
+            $jadwal->ruangPraktikum?->nama_ruang ?? '-',
+            $jadwal->ruangPraktikum?->lokasi ?? '-',
         ];
     }
 

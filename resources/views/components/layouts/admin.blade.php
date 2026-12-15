@@ -8,6 +8,9 @@
     <meta http-equiv="Pragma" content="no-cache">
     <meta http-equiv="Expires" content="0">
     <title>{{ $title ?? 'Dashboard' }} — SI Jadwal Praktikum</title>
+    <link rel="icon" type="image/png" href="{{ asset('img/uinssc.png') }}?v=2">
+    <link rel="shortcut icon" type="image/png" href="{{ asset('img/uinssc.png') }}?v=2">
+    <link rel="apple-touch-icon" href="{{ asset('img/uinssc.png') }}?v=2">
 
     <script>
         if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia(

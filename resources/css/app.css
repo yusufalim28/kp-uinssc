@@ -268,3 +268,304 @@ html.dark,
     background-color: rgba(0, 0, 0, 0.75) !important;
     backdrop-filter: blur(4px);
 }
+
+/* ==========================================================================
+   SJP CUSTOM RESPONSIVE DROPDOWN SELECT (DESKTOP & MOBILE FRIENDLY)
+   ========================================================================== */
+
+select.sjp-select-native,
+select:has(+ button[data-sjp-select-trigger="true"]) {
+    position: absolute !important;
+    width: 1px !important;
+    height: 1px !important;
+    padding: 0 !important;
+    margin: -1px !important;
+    overflow: hidden !important;
+    clip: rect(0, 0, 0, 0) !important;
+    white-space: nowrap !important;
+    border: 0 !important;
+    pointer-events: none !important;
+    opacity: 0 !important;
+}
+
+.sjp-select-trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    min-height: 2.375rem;
+    padding: 0.55rem 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    background-color: rgba(249, 250, 251, 0.85);
+    color: #111827;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.sjp-select-trigger:hover:not(:disabled) {
+    border-color: #a7f3d0;
+    background-color: #ffffff;
+}
+
+.sjp-select-trigger:focus-visible,
+.sjp-select-trigger.is-open {
+    outline: none;
+    border-color: #0B2E23;
+    background-color: #ffffff;
+    box-shadow: 0 0 0 3px rgba(11, 46, 35, 0.14);
+}
+
+.sjp-select-trigger.is-disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.sjp-select-label {
+    flex: 1 1 0%;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.sjp-select-placeholder {
+    color: #6b7280;
+}
+
+.sjp-select-chevron-wrap {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    color: #6b7280;
+}
+
+.sjp-select-chevron {
+    width: 1rem;
+    height: 1rem;
+    transition: transform 180ms ease;
+}
+
+.sjp-select-trigger.is-open .sjp-select-chevron {
+    transform: rotate(180deg);
+    color: #0B2E23;
+}
+
+/* Floating Menu Panel */
+.sjp-select-menu {
+    position: fixed;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border-radius: 1rem;
+    border: 1px solid #e5e7eb;
+    background-color: #ffffff;
+    color: #111827;
+    box-shadow: 0 18px 38px -10px rgba(11, 46, 35, 0.18), 0 6px 14px -4px rgba(0, 0, 0, 0.08);
+    opacity: 0;
+    transform: translateY(-4px) scale(0.99);
+    transition: opacity 140ms ease, transform 140ms ease;
+}
+
+.sjp-select-menu.is-above {
+    transform: translateY(4px) scale(0.99);
+}
+
+.sjp-select-menu.is-visible {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+}
+
+.sjp-select-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+    padding: 0.5rem;
+    border-bottom: 1px solid #f3f4f6;
+    background-color: #fafafa;
+    flex-shrink: 0;
+}
+
+.sjp-select-search-icon {
+    position: absolute;
+    left: 1rem;
+    width: 0.9rem;
+    height: 0.9rem;
+    color: #9ca3af;
+    pointer-events: none;
+}
+
+.sjp-select-search-input {
+    width: 100%;
+    padding: 0.4rem 0.65rem 0.4rem 2rem !important;
+    border-radius: 0.625rem !important;
+    border: 1px solid #e5e7eb !important;
+    background-color: #ffffff !important;
+    color: #111827 !important;
+    font-size: 0.75rem !important;
+    line-height: 1.15rem !important;
+}
+
+.sjp-select-search-input:focus {
+    outline: none !important;
+    border-color: #10b981 !important;
+    box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18) !important;
+}
+
+.sjp-select-options {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 0.35rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.125rem;
+    scrollbar-width: thin;
+}
+
+.sjp-select-group-label {
+    padding: 0.45rem 0.65rem 0.2rem;
+    font-size: 0.65rem;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #6b7280;
+}
+
+.sjp-select-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    width: 100%;
+    padding: 0.5rem 0.65rem;
+    border: 0;
+    border-radius: 0.625rem;
+    background: transparent;
+    color: #374151;
+    font-size: 0.75rem;
+    line-height: 1.25rem;
+    font-weight: 500;
+    text-align: left;
+    cursor: pointer;
+    transition: background-color 120ms ease, color 120ms ease;
+}
+
+.sjp-select-option-text {
+    flex: 1 1 0%;
+    min-width: 0;
+    word-break: break-word;
+}
+
+.sjp-select-option:hover:not(:disabled),
+.sjp-select-option.is-active:not(:disabled) {
+    background-color: #ecfdf5;
+    color: #0B2E23;
+}
+
+.sjp-select-option.is-selected {
+    background-color: #ecfdf5;
+    color: #0B2E23;
+    font-weight: 700;
+}
+
+.sjp-select-option.is-disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.sjp-select-check-wrap {
+    display: inline-flex;
+    flex-shrink: 0;
+    color: #059669;
+}
+
+.sjp-select-check {
+    width: 0.95rem;
+    height: 0.95rem;
+}
+
+.sjp-select-empty {
+    padding: 1rem 0.75rem;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #9ca3af;
+}
+
+/* Dark Mode Variants for Custom Dropdown */
+.dark .sjp-select-trigger {
+    border-color: #3f3f46;
+    background-color: #18181b;
+    color: #f4f4f5;
+}
+
+.dark .sjp-select-trigger:hover:not(:disabled) {
+    border-color: #065f46;
+    background-color: #27272a;
+}
+
+.dark .sjp-select-trigger:focus-visible,
+.dark .sjp-select-trigger.is-open {
+    border-color: #10b981;
+    background-color: #18181b;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+}
+
+.dark .sjp-select-placeholder {
+    color: #a1a1aa;
+}
+
+.dark .sjp-select-chevron-wrap {
+    color: #a1a1aa;
+}
+
+.dark .sjp-select-trigger.is-open .sjp-select-chevron {
+    color: #34d399;
+}
+
+.dark .sjp-select-menu {
+    border-color: #27272a;
+    background-color: #18181b;
+    color: #f4f4f5;
+    box-shadow: 0 20px 42px -12px rgba(0, 0, 0, 0.65), 0 0 0 1px rgba(16, 185, 129, 0.12);
+}
+
+.dark .sjp-select-search {
+    border-bottom-color: #27272a;
+    background-color: #111113;
+}
+
+.dark .sjp-select-search-input {
+    border-color: #3f3f46 !important;
+    background-color: #18181b !important;
+    color: #f4f4f5 !important;
+}
+
+.dark .sjp-select-group-label {
+    color: #71717a;
+}
+
+.dark .sjp-select-option {
+    color: #d4d4d8;
+}
+
+.dark .sjp-select-option:hover:not(:disabled),
+.dark .sjp-select-option.is-active:not(:disabled) {
+    background-color: rgba(16, 185, 129, 0.14);
+    color: #ecfdf5;
+}
+
+.dark .sjp-select-option.is-selected {
+    background-color: rgba(16, 185, 129, 0.18);
+    color: #34d399;
+}
+
+.dark .sjp-select-check-wrap {
+    color: #34d399;
+}

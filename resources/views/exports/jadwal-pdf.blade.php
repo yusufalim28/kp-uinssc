@@ -78,10 +78,10 @@
                 <tr>
                     <td>{{ $j->hari }}</td>
                     <td>{{ substr($j->jam_mulai, 0, 5) }}&ndash;{{ substr($j->jam_selesai, 0, 5) }}</td>
-                    <td>{{ $j->mataKuliah->nama_mk }}</td>
-                    <td>{{ $j->kelas->nama_kelas }}</td>
-                    <td>{{ $j->dosen->nama }}</td>
-                    <td>{{ $j->ruangPraktikum->nama_ruang }}</td>
+                    <td>{{ $j->mataKuliah?->nama_mk ?? '-' }}</td>
+                    <td>{{ $j->kelas?->nama_kelas ?? 'Semua Kelas' }}</td>
+                    <td>{{ $j->dosen?->nama ?? '-' }}</td>
+                    <td>{{ $j->ruangPraktikum?->nama_ruang ?? '-' }}</td>
                 </tr>
             @empty
                 <tr>

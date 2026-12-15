@@ -6,6 +6,7 @@ use App\Exports\JadwalExport;
 use App\Models\JadwalPraktikum;
 use Barryvdh\DomPDF\Facade\Pdf;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Maatwebsite\Excel\Facades\Excel;
 
 class JadwalExportController extends Controller
@@ -43,7 +44,23 @@ class JadwalExportController extends Controller
     {
         $jadwal = $this->filteredJadwal($request);
 
-        $pdf = Pdf::loadView('exports.jadwal-pdf', [
+        $fontDir = storage_path('fonts');
+        $tempDir = storage_path('app/dompdf-temp');
+        File::ensureDirectoryExists($fontDir);
+        File::ensureDirectoryExists($tempDir);
+
+        config([
+            'dompdf.public_path' => public_path(),
+            'dompdf.options.font_dir' => $fontDir,
+            'dompdf.options.font_cache' => $fontDir,
+            'dompdf.options.temp_dir' => $tempDir,
+        ]);
+
+        $pdf = Pdf::setOption([
+            'font_dir' => $fontDir,
+            'font_cache' => $fontDir,
+            'temp_dir' => $tempDir,
+        ])->loadView('exports.jadwal-pdf', [
             'jadwal' => $jadwal,
             'tanggalExport' => now()->translatedFormat('d F Y, H:i'),
         ])->setPaper('a4', 'landscape');
